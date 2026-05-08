@@ -1,0 +1,98 @@
+<div class="page-container">
+  <div class="page-header">
+    <button mat-icon-button (click)="onBack()" matTooltip="Quay lại">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1>Chi tiết người dùng</h1>
+  </div>
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error() }}</p>
+      <button mat-button (click)="loadUser()">Thử lại</button>
+    </div>
+  } @else if (user(); as user) {
+    <div class="detail-grid">
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Thông tin cơ bản</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <dl class="detail-list">
+            <dt>ID</dt>
+            <dd>{{ user.id }}</dd>
+
+            <dt>Tên đăng nhập</dt>
+            <dd>{{ user.userName }}</dd>
+
+            <dt>Email</dt>
+            <dd>{{ user.email }}
+              @if (user.emailConfirmed) {
+                <mat-icon class="verified-icon" color="primary">verified</mat-icon>
+              }
+            </dd>
+
+            <dt>Họ và tên</dt>
+            <dd>{{ user.fullName ?? '-' }}</dd>
+
+            <dt>Trạng thái</dt>
+            <dd>
+              <mat-chip [color]="user.isActive ? 'primary' : 'warn'" highlighted>
+                {{ user.isActive ? 'Hoạt động' : 'Đã khóa' }}
+              </mat-chip>
+            </dd>
+
+            <dt>Ngày tạo</dt>
+            <dd>{{ user.createdAt | date:'dd/MM/yyyy HH:mm' }}</dd>
+
+            <dt>Cập nhật lần cuối</dt>
+            <dd>{{ user.updatedAt ? (user.updatedAt | date:'dd/MM/yyyy HH:mm') : '-' }}</dd>
+          </dl>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Vai trò (Roles)</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (user.roles.length === 0) {
+            <p class="no-roles">Chưa được gán vai trò nào</p>
+          } @else {
+            <mat-chip-set>
+              @for (role of user.roles; track role.id) {
+                <mat-chip>{{ role.name }}</mat-chip>
+              }
+            </mat-chip-set>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="form-actions">
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="onEdit()"
+        *appHasPermission="'identity:user:write'"
+      >
+        <mat-icon>edit</mat-icon>
+        Chỉnh sửa
+      </button>
+      <button
+        mat-stroked-button
+        color="warn"
+        (click)="onDelete()"
+        *appHasPermission="'identity:user:write'"
+      >
+        <mat-icon>delete</mat-icon>
+        Xóa
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,60 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="user-form">
+  <mat-form-field appearance="outline">
+    <mat-label>Tên đăng nhập</mat-label>
+    <input matInput formControlName="userName" autocomplete="off" />
+    @if (form.get('userName')?.hasError('required')) {
+      <mat-error>Vui lòng nhập tên đăng nhập</mat-error>
+    }
+    @if (form.get('userName')?.hasError('minlength')) {
+      <mat-error>Tên đăng nhập phải có ít nhất 3 ký tự</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" type="email" autocomplete="off" />
+    @if (form.get('email')?.hasError('required')) {
+      <mat-error>Vui lòng nhập email</mat-error>
+    }
+    @if (form.get('email')?.hasError('email')) {
+      <mat-error>Email không hợp lệ</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Họ và tên</mat-label>
+    <input matInput formControlName="fullName" autocomplete="off" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Mật khẩu</mat-label>
+    <input matInput formControlName="password" type="password" autocomplete="new-password" />
+    @if (isCreate && form.get('password')?.hasError('required')) {
+      <mat-error>Vui lòng nhập mật khẩu</mat-error>
+    }
+    @if (form.get('password')?.hasError('minlength')) {
+      <mat-error>Mật khẩu phải có ít nhất 8 ký tự</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="toggle-row">
+    <mat-slide-toggle formControlName="isActive">
+      Tài khoản hoạt động
+    </mat-slide-toggle>
+  </div>
+
+  <div class="role-section">
+    <label class="section-label">Vai trò</label>
+    <app-role-assignment
+      [(assignedRoles)]="assignedRoles"
+      [availableRoles]="allRoles()"
+    />
+  </div>
+
+  <div class="form-actions">
+    <button type="button" mat-button (click)="cancelled.emit()">Hủy</button>
+    <button type="submit" mat-flat-button color="primary">
+      {{ isCreate ? 'Tạo người dùng' : 'Lưu thay đổi' }}
+    </button>
+  </div>
+</form>

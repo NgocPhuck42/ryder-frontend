@@ -1,0 +1,8 @@
+mat-nav-list {
+  padding-top: 8px;
+}
+
+.active-link {
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}

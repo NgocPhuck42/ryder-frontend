@@ -1,0 +1,14 @@
+.role-assignment {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.role-input {
+  width: 100%;
+}
+
+.role-desc {
+  color: rgba(0, 0, 0, 0.5);
+  font-size: 13px;
+}

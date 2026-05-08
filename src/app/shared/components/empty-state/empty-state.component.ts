@@ -1,0 +1,14 @@
+import { Component, input } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+
+@Component({
+  selector: 'app-empty-state',
+  imports: [MatIconModule],
+  templateUrl: './empty-state.component.html',
+  styleUrls: ['./empty-state.component.scss'],
+})
+export class EmptyStateComponent {
+  icon = input('inbox');
+  title = input('Không có dữ liệu');
+  description = input('');
+}

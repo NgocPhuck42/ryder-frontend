@@ -1,0 +1,24 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>{{ isEdit ? 'Chỉnh sửa người dùng' : 'Thêm người dùng mới' }}</h1>
+  </div>
+
+  @if (loading() && !user() && !allRoles().length) {
+    <div class="loading-container">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error() }}</p>
+      <button mat-button [routerLink]="['/user-management']">Quay lại</button>
+    </div>
+  } @else {
+    <app-user-form
+      [user]="user()"
+      [allRoles]="allRoles()"
+      (saved)="onSaved($event)"
+      (cancelled)="onCancelled()"
+    />
+  }
+</div>

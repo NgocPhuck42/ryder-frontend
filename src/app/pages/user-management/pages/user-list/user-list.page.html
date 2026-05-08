@@ -1,0 +1,112 @@
+<div class="page-container">
+  <div class="page-header">
+    <h1>Quản lý người dùng</h1>
+    <button
+      mat-flat-button
+      color="primary"
+      (click)="onNavigateToCreate()"
+      *appHasPermission="'identity:user:write'"
+    >
+      <mat-icon>add</mat-icon>
+      Thêm người dùng
+    </button>
+  </div>
+
+  <app-user-filter
+    [searchText]="searchText()"
+    [statusFilter]="statusFilter()"
+    (searchChange)="onSearch($event)"
+    (statusChange)="onStatusFilter($event)"
+  />
+
+  @if (loading()) {
+    <div class="loading-container">
+      <mat-spinner diameter="40" />
+    </div>
+  } @else if (error()) {
+    <div class="error-container">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error() }}</p>
+      <button mat-button (click)="loadUsers()">Thử lại</button>
+    </div>
+  } @else if (users().length === 0) {
+    <div class="empty-state">
+      <mat-icon>people</mat-icon>
+      <h3>Chưa có người dùng nào</h3>
+      <p>Nhấn nút Thêm người dùng để tạo mới.</p>
+    </div>
+  } @else {
+    <table mat-table [dataSource]="users()" matSort class="user-table">
+      <ng-container matColumnDef="userName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Tên đăng nhập</th>
+        <td mat-cell *matCellDef="let user">{{ user.userName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+        <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fullName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Họ và tên</th>
+        <td mat-cell *matCellDef="let user">{{ user.fullName ?? '-' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="isActive">
+        <th mat-header-cell *matHeaderCellDef>Trạng thái</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-chip [color]="user.isActive ? 'primary' : 'warn'" highlighted>
+            {{ user.isActive ? 'Hoạt động' : 'Đã khóa' }}
+          </mat-chip>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Ngày tạo</th>
+        <td mat-cell *matCellDef="let user">{{ user.createdAt | date:'dd/MM/yyyy' }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Thao tác</th>
+        <td mat-cell *matCellDef="let user">
+          <button mat-icon-button (click)="onNavigateToDetail(user.id)" matTooltip="Xem chi tiết">
+            <mat-icon>visibility</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            (click)="onNavigateToEdit(user.id, $event)"
+            matTooltip="Chỉnh sửa"
+            *appHasPermission="'identity:user:write'"
+          >
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button
+            mat-icon-button
+            color="warn"
+            (click)="onDelete(user, $event)"
+            matTooltip="Xóa"
+            *appHasPermission="'identity:user:write'"
+          >
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr
+        mat-row
+        *matRowDef="let row; columns: displayedColumns"
+        (click)="onNavigateToDetail(row.id)"
+        class="clickable-row"
+      ></tr>
+    </table>
+
+    <mat-paginator
+      [length]="totalCount()"
+      [pageIndex]="pageIndex()"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[10, 20, 50, 100]"
+      (page)="onPageChange($event)"
+    />
+  }
+</div>

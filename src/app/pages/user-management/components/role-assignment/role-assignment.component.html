@@ -1,0 +1,36 @@
+<div class="role-assignment">
+  @if (assignedRoles().length > 0) {
+    <mat-chip-set>
+      @for (role of assignedRoles(); track role.id) {
+        <mat-chip (removed)="removeRole(role)">
+          {{ role.name }}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+      }
+    </mat-chip-set>
+  }
+
+  <mat-form-field appearance="outline" class="role-input">
+    <input
+      matInput
+      [(ngModel)]="searchText"
+      placeholder="Thêm vai trò..."
+      [matAutocomplete]="auto"
+    />
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="addRole($event.option.value)">
+      @for (role of filteredRoles; track role.id) {
+        <mat-option [value]="role">
+          {{ role.name }}
+          @if (role.description) {
+            <span class="role-desc"> — {{ role.description }}</span>
+          }
+        </mat-option>
+      }
+      @if (filteredRoles.length === 0 && searchText) {
+        <mat-option [disabled]="true">
+          Không tìm thấy vai trò
+        </mat-option>
+      }
+    </mat-autocomplete>
+  </mat-form-field>
+</div>

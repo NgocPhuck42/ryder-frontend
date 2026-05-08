@@ -1,0 +1,20 @@
+<div class="filter-bar">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      matInput
+      [ngModel]="searchText()"
+      (ngModelChange)="searchChange.emit($event)"
+      placeholder="Tìm kiếm theo tên, email..."
+    />
+  </mat-form-field>
+
+  <mat-button-toggle-group
+    [value]="statusFilter()"
+    (change)="statusChange.emit($event.value)"
+  >
+    <mat-button-toggle value="all">Tất cả</mat-button-toggle>
+    <mat-button-toggle value="active">Hoạt động</mat-button-toggle>
+    <mat-button-toggle value="inactive">Đã khóa</mat-button-toggle>
+  </mat-button-toggle-group>
+</div>

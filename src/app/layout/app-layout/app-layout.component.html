@@ -1,0 +1,16 @@
+<mat-sidenav-container class="layout-container">
+  <mat-sidenav
+    mode="side"
+    [opened]="sidenavOpened()"
+    class="sidebar"
+  >
+    <app-sidebar (closed)="sidenavOpened.set(false)" />
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <app-header (menuToggle)="toggleSidenav()" />
+    <main>
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
